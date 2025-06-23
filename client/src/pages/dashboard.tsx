@@ -16,6 +16,7 @@ import SimpleDashboard from "@/components/simple-dashboard";
 import TeamOverviewDashboard from "@/components/team-overview-dashboard";
 import TechnicianWorkloadDisplay from "@/components/technician-workload-display";
 import RedactionControls from "@/components/redaction-controls";
+import IntrexxConnectionStatus from "@/components/intrexx-connection-status";
 import MobileNavigation from "@/components/mobile-navigation";
 
 export default function Dashboard() {

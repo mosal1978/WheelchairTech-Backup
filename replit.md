@@ -111,6 +111,7 @@ Changelog:
 - June 23, 2025. Advanced Workflow Management - Enhanced status update system with automatic timestamping, work hours tracking, internal notes system, and streamlined quick-entry dialog for rapid RMA creation. Implemented comprehensive workflow from intake to completion with detailed tracking capabilities.
 - June 23, 2025. Team-Focused Dashboard Redesign - Simplified interface focusing on daily team management. Shows each technician's current workload, today's tasks, backlog/overdue items, and total inventory at a glance. Removed unnecessary fields per user request to focus on visual team coordination rather than detailed data entry.
 - June 23, 2025. Automatic Sensitive Information Redaction - Implemented comprehensive privacy protection system with role-based access controls. Customer names, phone numbers, and email addresses are automatically redacted based on user permissions. Features partial masking, role-based visibility (Admin/Manager/Senior Technician/Technician/Viewer), and privacy indicators throughout the interface.
+- June 23, 2025. Real Intrexx Data Exchange Integration - Implemented authentic Intrexx API integration replacing placeholder systems. Features real customer data lookup, automatic RMA synchronization, status updates to Intrexx, connection monitoring, and seamless data exchange between dashboard and main Intrexx system. Configurable via environment variables with fallback to local mode.
 ```
 
 ## User Preferences

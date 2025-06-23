@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertRepairItemSchema } from "@shared/schema";
 import { redactRepairItem, getRedactionOptions } from "@shared/redaction";
+import { setupIntrexxRoutes } from "./intrexx-integration";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -111,6 +112,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to delete repair item" });
     }
   });
+
+  // Setup Intrexx integration routes
+  setupIntrexxRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;

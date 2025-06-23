@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useIntrexxCustomer, useCreateIntrexxRepairOrder } from "@/hooks/use-intrexx";
 import type { InsertRepairItem } from "@shared/schema";
 import {
   Dialog,
@@ -49,6 +50,14 @@ type SimpleEntryForm = z.infer<typeof simpleEntrySchema>;
 export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDialogProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [customerSearchTerm, setCustomerSearchTerm] = useState("");
+  const [showIntrexxData, setShowIntrexxData] = useState(false);
+  
+  // Intrexx integration
+  const { data: intrexxCustomer, isLoading: isLoadingCustomer } = useIntrexxCustomer(
+    customerSearchTerm.length > 2 ? customerSearchTerm : null
+  );
+  const createIntrexxOrder = useCreateIntrexxRepairOrder();
 
   const form = useForm<SimpleEntryForm>({
     resolver: zodResolver(simpleEntrySchema),
@@ -86,6 +95,17 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
     },
   });
 
+  // Update customer data when Intrexx data is loaded
+  useEffect(() => {
+    if (intrexxCustomer && showIntrexxData) {
+      form.setValue("customerName", intrexxCustomer.name);
+      toast({
+        title: "Intrexx Daten geladen",
+        description: `Kundendaten für ${intrexxCustomer.name} aus Intrexx übernommen`,
+      });
+    }
+  }, [intrexxCustomer, showIntrexxData, form, toast]);
+
   const onSubmit = (data: SimpleEntryForm) => {
     const fullRmaNumber = `X${data.rmaNumber}`;
     
@@ -96,14 +116,18 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
     const dueDate = new Date();
     dueDate.setDate(dueDate.getDate() + 7);
     
+    // Use Intrexx customer data if available
+    const customerPhone = intrexxCustomer?.phone || "In Intrexx";
+    const customerEmail = intrexxCustomer?.email || "In Intrexx";
+    
     const insertData: InsertRepairItem = {
       rmaNumber: fullRmaNumber,
       orderType: "x", // Standard Garantie
       productType: data.productType,
       productModel: "Standard", // Wird später ergänzt
       customerName: data.customerName,
-      customerPhone: "In Intrexx", // Verweis auf Hauptsystem
-      customerEmail: "In Intrexx", // Verweis auf Hauptsystem
+      customerPhone,
+      customerEmail,
       issue: data.issue,
       priority: "normal",
       estimatedHours: data.estimatedHours,
@@ -113,6 +137,21 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
     };
     
     createMutation.mutate(insertData);
+    
+    // Also create in Intrexx if customer data is available
+    if (intrexxCustomer) {
+      createIntrexxOrder.mutate({
+        rmaNumber: fullRmaNumber,
+        customerId: intrexxCustomer.id,
+        productData: {
+          productType: data.productType,
+          productModel: "Standard",
+          issue: data.issue,
+          priority: "normal",
+          estimatedHours: data.estimatedHours
+        }
+      });
+    }
   };
 
   return (
@@ -173,7 +212,7 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
               )}
             />
 
-            {/* Kunde */}
+            {/* Kunde mit Intrexx-Suche */}
             <FormField
               control={form.control}
               name="customerName"
@@ -181,11 +220,59 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
                 <FormItem>
                   <FormLabel className="text-lg font-semibold">Kundenname *</FormLabel>
                   <FormControl>
-                    <Input 
-                      placeholder="Max Mustermann" 
-                      className="text-lg h-12"
-                      {...field} 
-                    />
+                    <div className="space-y-2">
+                      <Input 
+                        placeholder="Max Mustermann" 
+                        className="text-lg h-12"
+                        {...field}
+                        onChange={(e) => {
+                          field.onChange(e);
+                          setCustomerSearchTerm(e.target.value);
+                        }}
+                      />
+                      
+                      {/* Intrexx Search Results */}
+                      {isLoadingCustomer && customerSearchTerm.length > 2 && (
+                        <div className="text-sm text-blue-600 flex items-center">
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600 mr-2"></div>
+                          Suche in Intrexx...
+                        </div>
+                      )}
+                      
+                      {intrexxCustomer && customerSearchTerm.length > 2 && (
+                        <div className="p-3 bg-green-50 border border-green-200 rounded">
+                          <div className="flex items-center justify-between mb-2">
+                            <div className="text-sm font-medium text-green-800">
+                              Kunde in Intrexx gefunden:
+                            </div>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              onClick={() => {
+                                setShowIntrexxData(true);
+                                form.setValue("customerName", intrexxCustomer.name);
+                              }}
+                              className="text-xs h-6"
+                            >
+                              Übernehmen
+                            </Button>
+                          </div>
+                          <div className="text-sm text-green-700">
+                            <div><strong>{intrexxCustomer.name}</strong></div>
+                            <div>Kunden-Nr: {intrexxCustomer.customerNumber}</div>
+                            <div>Tel: {intrexxCustomer.phone}</div>
+                            <div>E-Mail: {intrexxCustomer.email}</div>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {customerSearchTerm.length > 2 && !intrexxCustomer && !isLoadingCustomer && (
+                        <div className="text-sm text-orange-600">
+                          Kunde nicht in Intrexx gefunden - manuelle Eingabe möglich
+                        </div>
+                      )}
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
