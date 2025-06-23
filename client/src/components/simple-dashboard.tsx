@@ -1,15 +1,20 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { RepairItem } from "@shared/schema";
 import { orderTypeLabels, orderTypeColors, statusLabels } from "@shared/schema";
-import { Clock, User, Wrench, Package, CheckCircle, AlertTriangle, Phone, Mail } from "lucide-react";
+import { Clock, User, Wrench, Package, CheckCircle, AlertTriangle, Phone, Mail, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import RmaStatusUpdate from "./rma-status-update";
 
 export default function SimpleDashboard() {
   const { data: repairItems = [], isLoading } = useQuery<RepairItem[]>({
     queryKey: ["/api/repair-items"],
   });
+  
+  const [selectedItem, setSelectedItem] = useState<RepairItem | null>(null);
+  const [showStatusDialog, setShowStatusDialog] = useState(false);
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -116,7 +121,10 @@ export default function SimpleDashboard() {
             <Card 
               key={item.id} 
               className={`shadow-lg hover:shadow-xl transition-all duration-300 border-2 ${getUrgencyColor(item)} cursor-pointer`}
-              onClick={() => console.log('Öffne Details für:', item.rmaNumber)}
+              onClick={() => {
+                setSelectedItem(item);
+                setShowStatusDialog(true);
+              }}
             >
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
@@ -191,32 +199,45 @@ export default function SimpleDashboard() {
                 )}
 
                 {/* Schnellaktionen */}
-                <div className="grid grid-cols-2 gap-3 pt-3">
+                <div className="grid grid-cols-3 gap-2 pt-3">
                   <Button 
                     variant="outline" 
-                    size="lg" 
-                    className="text-sm font-medium h-12"
+                    size="sm" 
+                    className="text-xs font-medium h-10"
                     onClick={(e) => {
                       e.stopPropagation();
                       item.customerPhone && window.open(`tel:${item.customerPhone}`);
                     }}
                     disabled={!item.customerPhone}
                   >
-                    <Phone className="w-4 h-4 mr-2" />
-                    {item.customerPhone ? 'Anrufen' : 'Kein Telefon'}
+                    <Phone className="w-3 h-3 mr-1" />
+                    Anruf
                   </Button>
                   <Button 
                     variant="outline" 
-                    size="lg" 
-                    className="text-sm font-medium h-12"
+                    size="sm" 
+                    className="text-xs font-medium h-10"
                     onClick={(e) => {
                       e.stopPropagation();
                       item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber} - Status Update`);
                     }}
                     disabled={!item.customerEmail}
                   >
-                    <Mail className="w-4 h-4 mr-2" />
-                    {item.customerEmail ? 'E-Mail' : 'Keine E-Mail'}
+                    <Mail className="w-3 h-3 mr-1" />
+                    E-Mail
+                  </Button>
+                  <Button 
+                    variant="default" 
+                    size="sm" 
+                    className="text-xs font-medium h-10 bg-blue-600 hover:bg-blue-700"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedItem(item);
+                      setShowStatusDialog(true);
+                    }}
+                  >
+                    <Edit className="w-3 h-3 mr-1" />
+                    Status
                   </Button>
                 </div>
               </CardContent>
@@ -250,6 +271,13 @@ export default function SimpleDashboard() {
         }
         return null;
       })()}
+
+      {/* Status Update Dialog */}
+      <RmaStatusUpdate 
+        item={selectedItem}
+        open={showStatusDialog}
+        onOpenChange={setShowStatusDialog}
+      />
     </div>
   );
 }

@@ -119,46 +119,55 @@ export default function AddRmaDialog({
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="orderType"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Auftragstyp</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value || "x"}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Auftragstyp wählen" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="x">X - Garantie</SelectItem>
-                      <SelectItem value="xq">XQ - KV-Freigabe</SelectItem>
-                      <SelectItem value="xy">XY - Kunde freigegeben</SelectItem>
-                      <SelectItem value="w">W - Kulanz</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
+            {/* Produktkategorie */}
             <FormField
               control={form.control}
               name="productType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Produkttyp</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormLabel className="text-base font-semibold">Produktkategorie *</FormLabel>
+                  <Select onValueChange={(value) => {
+                    field.onChange(value);
+                    // Auto-assign technician based on product type
+                    if (value === "power") {
+                      form.setValue("assignedTechnician", "Power Team");
+                    } else {
+                      form.setValue("assignedTechnician", "Max Techniker");
+                    }
+                  }} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Produkttyp wählen" />
+                      <SelectTrigger className="h-12 text-base">
+                        <SelectValue placeholder="Kategorie wählen" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="manual">Manueller Rollstuhl</SelectItem>
-                      <SelectItem value="power">Elektro-Rollstuhl</SelectItem>
-                      <SelectItem value="empulse">Empulse Produkt</SelectItem>
+                      <SelectItem value="manual" className="text-base py-3">
+                        <div className="flex items-center space-x-3">
+                          <span className="text-xl">🔧</span>
+                          <div>
+                            <div className="font-medium">Manueller Rollstuhl</div>
+                            <div className="text-sm text-gray-600">Techniker: Max</div>
+                          </div>
+                        </div>
+                      </SelectItem>
+                      <SelectItem value="power" className="text-base py-3">
+                        <div className="flex items-center space-x-3">
+                          <span className="text-xl">⚡</span>
+                          <div>
+                            <div className="font-medium">Elektro-Rollstuhl</div>
+                            <div className="text-sm text-gray-600">Techniker: Power Team (2 Personen)</div>
+                          </div>
+                        </div>
+                      </SelectItem>
+                      <SelectItem value="empulse" className="text-base py-3">
+                        <div className="flex items-center space-x-3">
+                          <span className="text-xl">💡</span>
+                          <div>
+                            <div className="font-medium">Empulse Produkt</div>
+                            <div className="text-sm text-gray-600">Techniker: Max</div>
+                          </div>
+                        </div>
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -235,63 +244,123 @@ export default function AddRmaDialog({
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="estimatedHours"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Geschätzte Arbeitszeit (Stunden)</FormLabel>
-                  <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={field.value?.toString() || "2"}>
+            {/* Arbeitszeit und Priorität */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <FormField
+                control={form.control}
+                name="estimatedHours"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">Geschätzte Arbeitszeit *</FormLabel>
+                    <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={field.value?.toString() || "2"}>
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base">
+                          <SelectValue placeholder="Zeit wählen" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="1">0,5h (30 Min) - Schnell</SelectItem>
+                        <SelectItem value="1">1h - Klein</SelectItem>
+                        <SelectItem value="2">2h - Standard</SelectItem>
+                        <SelectItem value="3">3h - Mittel</SelectItem>
+                        <SelectItem value="4">4h - Groß</SelectItem>
+                        <SelectItem value="6">6h - Sehr groß</SelectItem>
+                        <SelectItem value="8">8h - Ganztag</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="priority"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">Dringlichkeit *</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value || "normal"}>
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base">
+                          <SelectValue placeholder="Priorität" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="low">🟢 Niedrig - Zeit lassen</SelectItem>
+                        <SelectItem value="normal">🟡 Normal - Standard</SelectItem>
+                        <SelectItem value="high">🟠 Hoch - Bald erledigen</SelectItem>
+                        <SelectItem value="urgent">🔴 Eilig - Sofort</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="azReonNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">AZ Reon Nummer</FormLabel>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Arbeitszeit wählen" />
-                      </SelectTrigger>
+                      <Input 
+                        placeholder="AZ-2024-001" 
+                        className="h-12 text-base font-mono"
+                        {...field} 
+                      />
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value="0.5">0,5h (30 Min)</SelectItem>
-                      <SelectItem value="1">1h</SelectItem>
-                      <SelectItem value="2">2h</SelectItem>
-                      <SelectItem value="3">3h</SelectItem>
-                      <SelectItem value="4">4h</SelectItem>
-                      <SelectItem value="6">6h</SelectItem>
-                      <SelectItem value="8">8h</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <div className="text-sm text-gray-600 mt-1">Optional</div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
-            <FormField
-              control={form.control}
-              name="azReonNumber"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>AZ Reon Nummer (optional)</FormLabel>
-                  <FormControl>
-                    <Input placeholder="AZ-2023-001" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* Notizen und Status */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">Interne Notizen</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Zusätzliche Informationen für das Team..."
+                        className="min-h-[100px] text-base"
+                        {...field}
+                      />
+                    </FormControl>
+                    <div className="text-sm text-gray-600 mt-1">
+                      Nur für interne Verwendung
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            <FormField
-              control={form.control}
-              name="notes"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Notizen (optional)</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Zusätzliche Notizen..."
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <FormField
+                control={form.control}
+                name="assignedTechnician"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">Zugewiesener Techniker</FormLabel>
+                    <FormControl>
+                      <Input 
+                        className="h-12 text-base bg-gray-100"
+                        value={field.value || (form.watch("productType") === "power" ? "Power Team" : "Max Techniker")}
+                        readOnly
+                      />
+                    </FormControl>
+                    <div className="text-sm text-gray-600 mt-1">
+                      Automatisch basierend auf Produkttyp
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             <div className="flex justify-end space-x-2 pt-4">
               <Button
