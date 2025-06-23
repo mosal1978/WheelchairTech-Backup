@@ -95,32 +95,18 @@ export default function MobileStatusCard({ item, onClick }: MobileStatusCardProp
         )}
 
         {/* Action Buttons */}
-        <div className="flex space-x-2">
+        <div className="text-center">
           <Button
             variant="outline"
             size="sm"
-            className="flex-1 text-xs h-9"
+            className="w-full text-xs h-9"
             onClick={(e) => {
               e.stopPropagation();
-              item.customerPhone && window.open(`tel:${item.customerPhone}`);
+              alert("Kundendaten in Intrexx öffnen");
             }}
-            disabled={!item.customerPhone}
           >
-            <Phone className="w-3 h-3 mr-1" />
-            Anruf
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="flex-1 text-xs h-9"
-            onClick={(e) => {
-              e.stopPropagation();
-              item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber}`);
-            }}
-            disabled={!item.customerEmail}
-          >
-            <Mail className="w-3 h-3 mr-1" />
-            E-Mail
+            <User className="w-3 h-3 mr-1" />
+            Kontakt in Intrexx
           </Button>
         </div>
       </CardContent>

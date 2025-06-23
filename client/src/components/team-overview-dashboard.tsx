@@ -7,6 +7,7 @@ import { Clock, User, Wrench, AlertTriangle, CheckCircle, Package } from "lucide
 import { useState } from "react";
 import RmaStatusUpdate from "@/components/rma-status-update";
 import SimpleEntryDialog from "@/components/simple-entry-dialog";
+import PrivacyIndicator from "@/components/privacy-indicator";
 
 export default function TeamOverviewDashboard() {
   const [selectedItem, setSelectedItem] = useState<RepairItem | null>(null);
@@ -86,12 +87,15 @@ export default function TeamOverviewDashboard() {
             <h1 className="text-3xl font-bold mb-2">Team-Übersicht</h1>
             <p className="text-lg">Was ist heute zu tun? Wer hat Rückstand?</p>
           </div>
-          <Button
-            onClick={() => setShowEntryDialog(true)}
-            className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 text-lg font-semibold shadow-lg ml-6"
-          >
-            + Neue RMA
-          </Button>
+          <div className="flex items-center space-x-4">
+            <PrivacyIndicator size="lg" />
+            <Button
+              onClick={() => setShowEntryDialog(true)}
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 text-lg font-semibold shadow-lg"
+            >
+              + Neue RMA
+            </Button>
+          </div>
         </div>
       </div>
 

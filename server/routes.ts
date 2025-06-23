@@ -2,14 +2,23 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertRepairItemSchema } from "@shared/schema";
+import { redactRepairItem, getRedactionOptions } from "@shared/redaction";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Get all repair items
+  // Get all repair items with automatic redaction
   app.get("/api/repair-items", async (req, res) => {
     try {
       const items = await storage.getAllRepairItems();
-      res.json(items);
+      
+      // Get user role from headers or session (default to 'technician' for now)
+      const userRole = req.headers['x-user-role'] as string || 'technician';
+      const redactionOptions = getRedactionOptions(userRole);
+      
+      // Apply redaction based on user permissions
+      const redactedItems = items.map(item => redactRepairItem(item, redactionOptions));
+      
+      res.json(redactedItems);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch repair items" });
     }

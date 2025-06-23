@@ -15,6 +15,7 @@ import EnhancedActionButtons from "@/components/enhanced-action-buttons";
 import SimpleDashboard from "@/components/simple-dashboard";
 import TeamOverviewDashboard from "@/components/team-overview-dashboard";
 import TechnicianWorkloadDisplay from "@/components/technician-workload-display";
+import RedactionControls from "@/components/redaction-controls";
 import MobileNavigation from "@/components/mobile-navigation";
 
 export default function Dashboard() {
