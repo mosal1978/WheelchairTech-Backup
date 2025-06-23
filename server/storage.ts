@@ -206,6 +206,11 @@ export class MemStorage implements IStorage {
       id,
       receivedDate: new Date(),
       completedDate: null,
+      status: insertItem.status || "received",
+      priority: insertItem.priority || "normal",
+      notes: insertItem.notes || null,
+      assignedTechnician: insertItem.assignedTechnician || null,
+      dueDate: insertItem.dueDate || null,
     };
     this.repairItems.set(id, item);
     return item;

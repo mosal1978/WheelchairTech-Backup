@@ -35,12 +35,12 @@ export type InsertRepairItem = z.infer<typeof insertRepairItemSchema>;
 export type RepairItem = typeof repairItems.$inferSelect;
 
 export const statusColors = {
-  received: "bg-gray-500",
+  received: "bg-blue-500",
   in_progress: "bg-status-progress", 
-  waiting_parts: "bg-gray-500",
+  waiting_parts: "bg-orange-500",
   disinfected: "bg-status-disinfected",
-  completed: "bg-status-disinfected",
-  shipped: "bg-status-disinfected",
+  completed: "bg-green-600",
+  shipped: "bg-gray-700",
 } as const;
 
 export const statusLabels = {
