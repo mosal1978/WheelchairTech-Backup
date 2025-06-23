@@ -20,6 +20,7 @@ import {
   Filter
 } from "lucide-react";
 import AddRmaDialog from "@/components/add-rma-dialog";
+import QuickEntryDialog from "@/components/quick-entry-dialog";
 import RmaStatusUpdate from "@/components/rma-status-update";
 import MobileNavigation from "@/components/mobile-navigation";
 import MobileStatusCard from "@/components/mobile-status-card";
@@ -28,6 +29,7 @@ export default function MobileDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterTechnician, setFilterTechnician] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showQuickDialog, setShowQuickDialog] = useState(false);
   const [selectedItem, setSelectedItem] = useState<RepairItem | null>(null);
   const [showStatusDialog, setShowStatusDialog] = useState(false);
 
@@ -86,12 +88,12 @@ export default function MobileDashboard() {
               Techniker Dashboard
             </h1>
             <Button
-              onClick={() => setShowAddDialog(true)}
+              onClick={() => setShowQuickDialog(true)}
               size="sm"
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-green-600 hover:bg-green-700"
             >
               <Plus className="w-4 h-4 mr-1" />
-              RMA
+              Schnell
             </Button>
           </div>
           
@@ -178,6 +180,11 @@ export default function MobileDashboard() {
       </div>
 
       {/* Dialogs */}
+      <QuickEntryDialog 
+        open={showQuickDialog} 
+        onOpenChange={setShowQuickDialog}
+      />
+
       <AddRmaDialog 
         open={showAddDialog} 
         onOpenChange={setShowAddDialog}
