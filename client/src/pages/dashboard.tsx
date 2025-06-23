@@ -1,0 +1,84 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { RepairItem } from "@shared/schema";
+import Header from "@/components/header";
+import DailyOverview from "@/components/daily-overview";
+import ProductCategory from "@/components/product-category";
+import WeeklyOverview from "@/components/weekly-overview";
+import QuickActions from "@/components/quick-actions";
+
+export default function Dashboard() {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { data: repairItems = [], isLoading } = useQuery<RepairItem[]>({
+    queryKey: ["/api/repair-items"],
+  });
+
+  const { data: dailyStats } = useQuery({
+    queryKey: ["/api/stats/daily"],
+  });
+
+  // Filter items based on search query
+  const filteredItems = searchQuery
+    ? repairItems.filter(
+        (item) =>
+          item.rmaNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.productModel.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.customerName.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : repairItems;
+
+  const manualItems = filteredItems.filter((item) => item.productType === "manual");
+  const powerItems = filteredItems.filter((item) => item.productType === "power");
+  const empulseItems = filteredItems.filter((item) => item.productType === "empulse");
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-lg">Lade Dashboard...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <DailyOverview stats={dailyStats} />
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+          <ProductCategory
+            type="manual"
+            title="Manuelle Rollstühle"
+            icon="wheelchair"
+            items={manualItems}
+            iconColor="text-blue-600"
+            bgColor="bg-blue-100"
+          />
+          
+          <ProductCategory
+            type="power"
+            title="Elektro-Rollstühle"
+            icon="battery-full"
+            items={powerItems}
+            iconColor="text-purple-600"
+            bgColor="bg-purple-100"
+          />
+          
+          <ProductCategory
+            type="empulse"
+            title="Empulse Produkte"
+            icon="bolt"
+            items={empulseItems}
+            iconColor="text-green-600"
+            bgColor="bg-green-100"
+          />
+        </div>
+        
+        <WeeklyOverview />
+        <QuickActions />
+      </div>
+    </div>
+  );
+}
