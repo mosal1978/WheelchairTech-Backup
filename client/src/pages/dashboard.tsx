@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import type { RepairItem } from "@shared/schema";
 import Header from "@/components/header";
 import DashboardStats from "@/components/dashboard-stats";
@@ -13,10 +14,20 @@ import ChartsView from "@/components/charts-view";
 import EnhancedActionButtons from "@/components/enhanced-action-buttons";
 import SimpleDashboard from "@/components/simple-dashboard";
 import TechnicianWorkloadDisplay from "@/components/technician-workload-display";
+import MobileNavigation from "@/components/mobile-navigation";
 
 export default function Dashboard() {
-  const [searchQuery, setSearchQuery] = useState("");
   const [currentView, setCurrentView] = useState<"detailed" | "visual" | "charts">("visual");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
+
+  // Check if mobile device and redirect
+  useEffect(() => {
+    const isMobile = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      setLocation("/mobile");
+    }
+  }, [setLocation]);
 
   const { data: repairItems = [], isLoading } = useQuery<RepairItem[]>({
     queryKey: ["/api/repair-items"],
@@ -102,6 +113,9 @@ export default function Dashboard() {
         {currentView === "visual" && <SimpleDashboard />}
 
         {currentView === "charts" && <ChartsView />}
+
+        {/* Mobile Navigation */}
+        <MobileNavigation />
       </div>
     </div>
   );
