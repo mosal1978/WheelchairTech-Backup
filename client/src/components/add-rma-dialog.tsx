@@ -84,40 +84,106 @@ export default function AddRmaDialog({
   });
 
   const onSubmit = (data: InsertRepairItem) => {
+    // Combine order type and RMA number
+    const fullRmaNumber = `${(data.orderType || "X").toUpperCase()}${data.rmaNumber}`;
+    
     // Set due date to 7 days from now if not specified
     if (!data.dueDate) {
       const dueDate = new Date();
       dueDate.setDate(dueDate.getDate() + 7);
       data.dueDate = dueDate;
     }
-    createRmaMutation.mutate(data);
+
+    // Auto-assign technician based on product type
+    if (!data.assignedTechnician) {
+      data.assignedTechnician = data.productType === "power" ? "Power Team" : "Max Techniker";
+    }
+    
+    createRmaMutation.mutate({
+      ...data,
+      rmaNumber: fullRmaNumber
+    });
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[800px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Neue RMA erstellen</DialogTitle>
-          <DialogDescription>
-            Erstellen Sie eine neue RMA für eine Reparatur.
+          <DialogTitle className="text-2xl font-bold text-gray-900">🔧 Neue RMA anlegen</DialogTitle>
+          <DialogDescription className="text-base text-gray-600">
+            Reparaturauftrag für Rollstuhl erfassen. Alle Pflichtfelder (*) müssen ausgefüllt werden.
           </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="rmaNumber"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>RMA Nummer</FormLabel>
-                  <FormControl>
-                    <Input placeholder="RMA-2023-1234" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {/* RMA-Nummer mit Typ-Präfix */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="orderType"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">Auftragstyp *</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value || "x"}>
+                      <FormControl>
+                        <SelectTrigger className="h-12 text-base">
+                          <SelectValue placeholder="Typ wählen" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="x" className="text-base py-3">
+                          <div className="flex items-center space-x-2">
+                            <span className="bg-green-500 text-white px-2 py-1 rounded text-sm font-bold">X</span>
+                            <span>Garantie</span>
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="xq" className="text-base py-3">
+                          <div className="flex items-center space-x-2">
+                            <span className="bg-blue-500 text-white px-2 py-1 rounded text-sm font-bold">XQ</span>
+                            <span>KV-Freigabe</span>
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="xy" className="text-base py-3">
+                          <div className="flex items-center space-x-2">
+                            <span className="bg-purple-500 text-white px-2 py-1 rounded text-sm font-bold">XY</span>
+                            <span>Kunde freigegeben</span>
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="w" className="text-base py-3">
+                          <div className="flex items-center space-x-2">
+                            <span className="bg-orange-500 text-white px-2 py-1 rounded text-sm font-bold">W</span>
+                            <span>Kulanz</span>
+                          </div>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="rmaNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold">RMA-Nummer *</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="203456 (ohne Präfix)" 
+                        className="h-12 text-base font-mono"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <div className="text-sm text-gray-600 mt-1">
+                      Vollständige RMA: {(form.watch("orderType") || "X").toUpperCase()}{field.value || "203456"}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {/* Produktkategorie */}
             <FormField
@@ -362,20 +428,28 @@ export default function AddRmaDialog({
               />
             </div>
 
-            <div className="flex justify-end space-x-2 pt-4">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-              >
-                Abbrechen
-              </Button>
-              <Button
-                type="submit"
-                disabled={createRmaMutation.isPending}
-              >
-                {createRmaMutation.isPending ? "Erstelle..." : "RMA erstellen"}
-              </Button>
+            <div className="flex justify-between items-center space-x-4 pt-6 border-t">
+              <div className="text-sm text-gray-600">
+                * Pflichtfelder müssen ausgefüllt werden
+              </div>
+              <div className="flex space-x-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => onOpenChange(false)}
+                  disabled={createRmaMutation.isPending}
+                  className="h-12 px-6 text-base"
+                >
+                  Abbrechen
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={createRmaMutation.isPending}
+                  className="bg-blue-600 hover:bg-blue-700 h-12 px-8 text-base font-semibold"
+                >
+                  {createRmaMutation.isPending ? "⏳ Wird erstellt..." : "✅ RMA erstellen"}
+                </Button>
+              </div>
             </div>
           </form>
         </Form>
