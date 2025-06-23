@@ -13,6 +13,7 @@ import VisualBoard from "@/components/visual-board";
 import ChartsView from "@/components/charts-view";
 import EnhancedActionButtons from "@/components/enhanced-action-buttons";
 import SimpleDashboard from "@/components/simple-dashboard";
+import TeamOverviewDashboard from "@/components/team-overview-dashboard";
 import TechnicianWorkloadDisplay from "@/components/technician-workload-display";
 import MobileNavigation from "@/components/mobile-navigation";
 
@@ -110,7 +111,7 @@ export default function Dashboard() {
           </>
         )}
 
-        {currentView === "visual" && <SimpleDashboard />}
+        {currentView === "visual" && <TeamOverviewDashboard />}
 
         {currentView === "charts" && <ChartsView />}
 

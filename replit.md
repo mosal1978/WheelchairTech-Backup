@@ -109,12 +109,14 @@ Changelog:
 - June 23, 2025. Individual Technician Management - Implemented 4-technician system (Techniker 1-4) with clear assignment: Techniker 1&2 for Power/Elektro products, Techniker 3&4 for Manual/Empulse products. Added workload tracking and visual distribution display to monitor individual capacity and prevent overload.
 - June 23, 2025. Mobile-Responsive Technician Dashboard - Created dedicated mobile interface at /mobile route with touch-optimized UI, compressed card layout, quick action buttons, technician filtering, and automatic mobile detection with redirect from desktop view.
 - June 23, 2025. Advanced Workflow Management - Enhanced status update system with automatic timestamping, work hours tracking, internal notes system, and streamlined quick-entry dialog for rapid RMA creation. Implemented comprehensive workflow from intake to completion with detailed tracking capabilities.
+- June 23, 2025. Team-Focused Dashboard Redesign - Simplified interface focusing on daily team management. Shows each technician's current workload, today's tasks, backlog/overdue items, and total inventory at a glance. Removed unnecessary fields per user request to focus on visual team coordination rather than detailed data entry.
 ```
 
 ## User Preferences
 ```
 Preferred communication style: Simple, everyday language.
 System complexity: Keep interface simple and non-complex - team already uses Intrexx and ServiceNow as main systems.
-Dashboard purpose: Visual supplement to existing enterprise systems, not a replacement.
+Dashboard purpose: Visual supplement to existing enterprise systems, not a replacement. Focus on team overview - what everyone should do today, backlog status, inventory at a glance.
 Target users: Older colleagues who are resistant to new technology - prioritize ease of use.
+Team focus: Remove unnecessary fields, focus on visual daily team management - who does what, current status, backlogs clearly visible.
 ```
