@@ -94,9 +94,9 @@ export default function AddRmaDialog({
       data.dueDate = dueDate;
     }
 
-    // Auto-assign technician based on product type
+    // Auto-assign technician based on product type if not selected
     if (!data.assignedTechnician) {
-      data.assignedTechnician = data.productType === "power" ? "Power Team" : "Max Techniker";
+      data.assignedTechnician = data.productType === "power" ? "Techniker 1 (Power)" : "Techniker 3 (Manual/Empulse)";
     }
     
     createRmaMutation.mutate({
@@ -194,11 +194,11 @@ export default function AddRmaDialog({
                   <FormLabel className="text-base font-semibold">Produktkategorie *</FormLabel>
                   <Select onValueChange={(value) => {
                     field.onChange(value);
-                    // Auto-assign technician based on product type
+                    // Auto-assign technician based on product type and current workload
                     if (value === "power") {
-                      form.setValue("assignedTechnician", "Power Team");
+                      form.setValue("assignedTechnician", "Techniker 1 (Power)");
                     } else {
-                      form.setValue("assignedTechnician", "Max Techniker");
+                      form.setValue("assignedTechnician", "Techniker 3 (Manual/Empulse)");
                     }
                   }} defaultValue={field.value}>
                     <FormControl>
@@ -212,7 +212,7 @@ export default function AddRmaDialog({
                           <span className="text-xl">🔧</span>
                           <div>
                             <div className="font-medium">Manueller Rollstuhl</div>
-                            <div className="text-sm text-gray-600">Techniker: Max</div>
+                            <div className="text-sm text-gray-600">Team: Techniker 3 & 4</div>
                           </div>
                         </div>
                       </SelectItem>
@@ -221,7 +221,7 @@ export default function AddRmaDialog({
                           <span className="text-xl">⚡</span>
                           <div>
                             <div className="font-medium">Elektro-Rollstuhl</div>
-                            <div className="text-sm text-gray-600">Techniker: Power Team (2 Personen)</div>
+                            <div className="text-sm text-gray-600">Team: Techniker 1 & 2</div>
                           </div>
                         </div>
                       </SelectItem>
@@ -230,7 +230,7 @@ export default function AddRmaDialog({
                           <span className="text-xl">💡</span>
                           <div>
                             <div className="font-medium">Empulse Produkt</div>
-                            <div className="text-sm text-gray-600">Techniker: Max</div>
+                            <div className="text-sm text-gray-600">Team: Techniker 3 & 4</div>
                           </div>
                         </div>
                       </SelectItem>
@@ -413,14 +413,29 @@ export default function AddRmaDialog({
                   <FormItem>
                     <FormLabel className="text-base font-semibold">Zugewiesener Techniker</FormLabel>
                     <FormControl>
-                      <Input 
-                        className="h-12 text-base bg-gray-100"
-                        value={field.value || (form.watch("productType") === "power" ? "Power Team" : "Max Techniker")}
-                        readOnly
-                      />
+                      <Select onValueChange={field.onChange} value={field.value || ""}>
+                        <FormControl>
+                          <SelectTrigger className="h-12 text-base">
+                            <SelectValue placeholder="Techniker wählen" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {form.watch("productType") === "power" ? (
+                            <>
+                              <SelectItem value="Techniker 1 (Power)">Techniker 1 (Power Team)</SelectItem>
+                              <SelectItem value="Techniker 2 (Power)">Techniker 2 (Power Team)</SelectItem>
+                            </>
+                          ) : (
+                            <>
+                              <SelectItem value="Techniker 3 (Manual/Empulse)">Techniker 3 (Manual/Empulse)</SelectItem>
+                              <SelectItem value="Techniker 4 (Manual/Empulse)">Techniker 4 (Manual/Empulse)</SelectItem>
+                            </>
+                          )}
+                        </SelectContent>
+                      </Select>
                     </FormControl>
                     <div className="text-sm text-gray-600 mt-1">
-                      Automatisch basierend auf Produkttyp
+                      Wählen Sie den verfügbaren Techniker
                     </div>
                     <FormMessage />
                   </FormItem>

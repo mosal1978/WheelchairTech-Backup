@@ -46,7 +46,7 @@ export class DatabaseStorage implements IStorage {
         status: insertItem.status || "received",
         priority: insertItem.priority || "normal",
         notes: insertItem.notes || null,
-        assignedTechnician: insertItem.assignedTechnician || (insertItem.productType === "power" ? "Power Team" : "Max Techniker"),
+        assignedTechnician: insertItem.assignedTechnician || (insertItem.productType === "power" ? "Techniker 1 (Power)" : "Techniker 3 (Manual/Empulse)"),
         dueDate: insertItem.dueDate || null,
       })
       .returning();

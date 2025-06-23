@@ -69,7 +69,7 @@ export default function SimpleDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-bold text-blue-600 mb-2">{manualItems.length}</div>
-            <div className="text-base text-gray-700 font-medium">Max Techniker</div>
+            <div className="text-base text-gray-700 font-medium">Techniker 3 & 4</div>
             <div className="text-sm text-gray-500 mt-1">
               {manualItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
             </div>
@@ -85,7 +85,7 @@ export default function SimpleDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-bold text-purple-600 mb-2">{powerItems.length}</div>
-            <div className="text-base text-gray-700 font-medium">Power Team (2 Personen)</div>
+            <div className="text-base text-gray-700 font-medium">Techniker 1 & 2</div>
             <div className="text-sm text-gray-500 mt-1">
               {powerItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
             </div>
@@ -101,7 +101,7 @@ export default function SimpleDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-bold text-green-600 mb-2">{empulseItems.length}</div>
-            <div className="text-base text-gray-700 font-medium">Max Techniker</div>
+            <div className="text-base text-gray-700 font-medium">Techniker 3 & 4</div>
             <div className="text-sm text-gray-500 mt-1">
               {empulseItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
             </div>

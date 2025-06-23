@@ -18,7 +18,7 @@ export const repairItems = pgTable("repair_items", {
   receivedDate: timestamp("received_date").notNull().defaultNow(),
   completedDate: timestamp("completed_date"),
   notes: text("notes"),
-  assignedTechnician: varchar("assigned_technician", { length: 100}),
+  assignedTechnician: varchar("assigned_technician", { length: 100}), // "Techniker 1", "Techniker 2", "Techniker 3", "Techniker 4"
   estimatedHours: integer("estimated_hours").default(2), // Geschätzte Arbeitszeit in Stunden (ganzzahlig für Vereinfachung)
   actualHours: integer("actual_hours"), // Tatsächliche Arbeitszeit in Stunden
   azReonNumber: varchar("az_reon_number", { length: 50}), // AZ Reon Nummer für den Fall
