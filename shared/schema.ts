@@ -5,6 +5,7 @@ import { z } from "zod";
 export const repairItems = pgTable("repair_items", {
   id: serial("id").primaryKey(),
   rmaNumber: varchar("rma_number", { length: 50 }).notNull().unique(),
+  orderType: varchar("order_type", { length: 10 }).notNull().default("x"), // 'x' = Garantie, 'xq' = KV-Freigabe, 'xy' = Kunde freigegeben, 'w' = Kulanz
   productType: varchar("product_type", { length: 20 }).notNull(), // 'manual', 'power', 'empulse'
   productModel: varchar("product_model", { length: 100 }).notNull(),
   customerName: varchar("customer_name", { length: 100 }).notNull(),
@@ -16,10 +17,14 @@ export const repairItems = pgTable("repair_items", {
   completedDate: timestamp("completed_date"),
   notes: text("notes"),
   assignedTechnician: varchar("assigned_technician", { length: 100}),
+  estimatedHours: integer("estimated_hours").default(2), // Geschätzte Arbeitszeit in Stunden
+  actualHours: integer("actual_hours"), // Tatsächliche Arbeitszeit in Stunden
+  azReonNumber: varchar("az_reon_number", { length: 50}), // AZ Reon Nummer für den Fall
 });
 
 export const insertRepairItemSchema = createInsertSchema(repairItems).pick({
   rmaNumber: true,
+  orderType: true,
   productType: true,
   productModel: true,
   customerName: true,
@@ -29,6 +34,8 @@ export const insertRepairItemSchema = createInsertSchema(repairItems).pick({
   dueDate: true,
   notes: true,
   assignedTechnician: true,
+  estimatedHours: true,
+  azReonNumber: true,
 });
 
 export type InsertRepairItem = z.infer<typeof insertRepairItemSchema>;
@@ -50,6 +57,24 @@ export const statusLabels = {
   disinfected: "Desinfiziert",
   completed: "Abgeschlossen",
   shipped: "Versendet",
+} as const;
+
+export const orderTypeLabels = {
+  x: "Garantie",
+  xq: "KV-Freigabe",
+  xy: "Kunde freigegeben",
+  w: "Kulanz",
+  d: "Produktion",
+  bq: "FMG",
+} as const;
+
+export const orderTypeColors = {
+  x: "bg-blue-500", // Garantie
+  xq: "bg-orange-500", // KV-Freigabe
+  xy: "bg-green-500", // Kunde freigegeben
+  w: "bg-purple-500", // Kulanz
+  d: "bg-gray-500", // Produktion
+  bq: "bg-red-500", // FMG
 } as const;
 
 export const productTypeLabels = {

@@ -7,9 +7,14 @@ import AdvancedProductCategory from "@/components/advanced-product-category";
 import InteractiveWorkflowBoard from "@/components/interactive-workflow-board";
 import EnhancedWeeklyOverview from "@/components/enhanced-weekly-overview";
 import AdvancedQuickActions from "@/components/advanced-quick-actions";
+import ViewToggle from "@/components/view-toggle";
+import VisualBoard from "@/components/visual-board";
+import ChartsView from "@/components/charts-view";
+import EnhancedActionButtons from "@/components/enhanced-action-buttons";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentView, setCurrentView] = useState<"detailed" | "visual" | "charts">("visual");
 
   const { data: repairItems = [], isLoading } = useQuery<RepairItem[]>({
     queryKey: ["/api/repair-items"],
@@ -48,41 +53,53 @@ export default function Dashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
         <DashboardStats stats={dailyStats} />
         
-        {/* Interactive Workflow Board */}
-        <InteractiveWorkflowBoard productType="all" />
+        <ViewToggle currentView={currentView} onViewChange={setCurrentView} />
         
-        {/* Product Categories */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <AdvancedProductCategory
-            type="manual"
-            title="Manuelle Rollstühle"
-            icon="wheelchair"
-            items={manualItems}
-            iconColor="text-white"
-            bgColor="bg-blue-100"
-          />
-          
-          <AdvancedProductCategory
-            type="power"
-            title="Elektro-Rollstühle"
-            icon="battery-full"
-            items={powerItems}
-            iconColor="text-white"
-            bgColor="bg-purple-100"
-          />
-          
-          <AdvancedProductCategory
-            type="empulse"
-            title="Empulse Produkte"
-            icon="bolt"
-            items={empulseItems}
-            iconColor="text-white"
-            bgColor="bg-green-100"
-          />
-        </div>
-        
-        <EnhancedWeeklyOverview />
-        <AdvancedQuickActions />
+        <EnhancedActionButtons />
+
+        {currentView === "detailed" && (
+          <>
+            {/* Interactive Workflow Board */}
+            <InteractiveWorkflowBoard productType="all" />
+            
+            {/* Product Categories */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <AdvancedProductCategory
+                type="manual"
+                title="Manuelle Rollstühle"
+                icon="wheelchair"
+                items={manualItems}
+                iconColor="text-white"
+                bgColor="bg-blue-100"
+              />
+              
+              <AdvancedProductCategory
+                type="power"
+                title="Elektro-Rollstühle"
+                icon="battery-full"
+                items={powerItems}
+                iconColor="text-white"
+                bgColor="bg-purple-100"
+              />
+              
+              <AdvancedProductCategory
+                type="empulse"
+                title="Empulse Produkte"
+                icon="bolt"
+                items={empulseItems}
+                iconColor="text-white"
+                bgColor="bg-green-100"
+              />
+            </div>
+            
+            <EnhancedWeeklyOverview />
+            <AdvancedQuickActions />
+          </>
+        )}
+
+        {currentView === "visual" && <VisualBoard />}
+
+        {currentView === "charts" && <ChartsView />}
       </div>
     </div>
   );

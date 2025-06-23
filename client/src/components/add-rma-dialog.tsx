@@ -121,6 +121,30 @@ export default function AddRmaDialog({
 
             <FormField
               control={form.control}
+              name="orderType"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Auftragstyp</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value || "x"}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Auftragstyp wählen" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="x">X - Garantie</SelectItem>
+                      <SelectItem value="xq">XQ - KV-Freigabe</SelectItem>
+                      <SelectItem value="xy">XY - Kunde freigegeben</SelectItem>
+                      <SelectItem value="w">W - Kulanz</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="productType"
               render={({ field }) => (
                 <FormItem>
@@ -206,6 +230,47 @@ export default function AddRmaDialog({
                       <SelectItem value="urgent">Dringend</SelectItem>
                     </SelectContent>
                   </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="estimatedHours"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Geschätzte Arbeitszeit (Stunden)</FormLabel>
+                  <Select onValueChange={(value) => field.onChange(parseInt(value))} defaultValue={field.value?.toString() || "2"}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Arbeitszeit wählen" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="0.5">0,5h (30 Min)</SelectItem>
+                      <SelectItem value="1">1h</SelectItem>
+                      <SelectItem value="2">2h</SelectItem>
+                      <SelectItem value="3">3h</SelectItem>
+                      <SelectItem value="4">4h</SelectItem>
+                      <SelectItem value="6">6h</SelectItem>
+                      <SelectItem value="8">8h</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="azReonNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>AZ Reon Nummer (optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="AZ-2023-001" {...field} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
