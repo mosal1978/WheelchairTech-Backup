@@ -55,42 +55,51 @@ export default function SimpleDashboard() {
     <div className="space-y-8">
       {/* Schnelle Übersicht */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="shadow-lg border-l-4 border-l-blue-500">
+        <Card className="shadow-lg border-l-4 border-l-blue-500 hover:shadow-xl transition-shadow">
           <CardHeader className="pb-2">
-            <h3 className="text-lg font-semibold text-blue-600 flex items-center">
-              <Wrench className="w-5 h-5 mr-2" />
+            <h3 className="text-xl font-bold text-blue-600 flex items-center">
+              <Wrench className="w-6 h-6 mr-2" />
               Manuelle Rollstühle
             </h3>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-blue-600 mb-2">{manualItems.length}</div>
-            <div className="text-sm text-gray-600">Max Techniker</div>
+            <div className="text-4xl font-bold text-blue-600 mb-2">{manualItems.length}</div>
+            <div className="text-base text-gray-700 font-medium">Max Techniker</div>
+            <div className="text-sm text-gray-500 mt-1">
+              {manualItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
+            </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg border-l-4 border-l-purple-500">
+        <Card className="shadow-lg border-l-4 border-l-purple-500 hover:shadow-xl transition-shadow">
           <CardHeader className="pb-2">
-            <h3 className="text-lg font-semibold text-purple-600 flex items-center">
-              <Package className="w-5 h-5 mr-2" />
+            <h3 className="text-xl font-bold text-purple-600 flex items-center">
+              <Package className="w-6 h-6 mr-2" />
               Elektro-Rollstühle
             </h3>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-purple-600 mb-2">{powerItems.length}</div>
-            <div className="text-sm text-gray-600">Power Team (2 Personen)</div>
+            <div className="text-4xl font-bold text-purple-600 mb-2">{powerItems.length}</div>
+            <div className="text-base text-gray-700 font-medium">Power Team (2 Personen)</div>
+            <div className="text-sm text-gray-500 mt-1">
+              {powerItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
+            </div>
           </CardContent>
         </Card>
 
-        <Card className="shadow-lg border-l-4 border-l-green-500">
+        <Card className="shadow-lg border-l-4 border-l-green-500 hover:shadow-xl transition-shadow">
           <CardHeader className="pb-2">
-            <h3 className="text-lg font-semibold text-green-600 flex items-center">
-              <CheckCircle className="w-5 h-5 mr-2" />
+            <h3 className="text-xl font-bold text-green-600 flex items-center">
+              <CheckCircle className="w-6 h-6 mr-2" />
               Empulse Produkte
             </h3>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-green-600 mb-2">{empulseItems.length}</div>
-            <div className="text-sm text-gray-600">Max Techniker</div>
+            <div className="text-4xl font-bold text-green-600 mb-2">{empulseItems.length}</div>
+            <div className="text-base text-gray-700 font-medium">Max Techniker</div>
+            <div className="text-sm text-gray-500 mt-1">
+              {empulseItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0)}h Arbeitszeit
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -106,46 +115,58 @@ export default function SimpleDashboard() {
           {repairItems.map((item) => (
             <Card 
               key={item.id} 
-              className={`shadow-lg hover:shadow-xl transition-all duration-300 border-2 ${getUrgencyColor(item)}`}
+              className={`shadow-lg hover:shadow-xl transition-all duration-300 border-2 ${getUrgencyColor(item)} cursor-pointer`}
+              onClick={() => console.log('Öffne Details für:', item.rmaNumber)}
             >
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <div className="text-xl font-bold text-gray-900">{item.rmaNumber}</div>
+                  <div className="text-2xl font-bold text-gray-900">{item.rmaNumber}</div>
                   <Badge 
-                    className={`${orderTypeColors[item.orderType as keyof typeof orderTypeColors]} text-white text-sm px-3 py-1`}
+                    className={`${orderTypeColors[item.orderType as keyof typeof orderTypeColors]} text-white text-base px-4 py-2 font-bold`}
                   >
                     {orderTypeLabels[item.orderType as keyof typeof orderTypeLabels]}
                   </Badge>
+                </div>
+                <div className="mt-2 text-sm text-gray-600">
+                  {item.productType === 'manual' && '🔧 Manuell'} 
+                  {item.productType === 'power' && '⚡ Elektro'} 
+                  {item.productType === 'empulse' && '💡 Empulse'}
                 </div>
               </CardHeader>
 
               <CardContent className="space-y-4">
                 {/* Kunde und Produkt */}
-                <div className="bg-gray-50 p-3 rounded-lg">
-                  <div className="font-semibold text-lg text-gray-800">{item.customerName}</div>
-                  <div className="text-gray-600">{item.productModel}</div>
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <div className="font-bold text-xl text-gray-800">{item.customerName}</div>
+                  <div className="text-gray-600 text-base font-medium">{item.productModel}</div>
+                  {(item.customerPhone || item.customerEmail) && (
+                    <div className="mt-2 text-sm text-gray-500">
+                      {item.customerPhone && <div>📞 {item.customerPhone}</div>}
+                      {item.customerEmail && <div>✉️ {item.customerEmail}</div>}
+                    </div>
+                  )}
                 </div>
 
                 {/* Status mit Icon */}
-                <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                <div className="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg">
                   {getStatusIcon(item.status)}
-                  <div>
-                    <div className="font-medium text-gray-800">
+                  <div className="flex-1">
+                    <div className="font-bold text-lg text-gray-800">
                       {statusLabels[item.status as keyof typeof statusLabels]}
                     </div>
-                    <div className="text-sm text-gray-600">{item.issue}</div>
+                    <div className="text-base text-gray-700 mt-1">{item.issue}</div>
                   </div>
                 </div>
 
                 {/* Arbeitszeit und Techniker */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="text-center p-2 bg-green-50 rounded">
-                    <div className="text-lg font-bold text-green-600">{item.estimatedHours || 0}h</div>
-                    <div className="text-xs text-gray-600">Arbeitszeit</div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-green-50 rounded-lg">
+                    <div className="text-2xl font-bold text-green-600">{item.estimatedHours || 0}h</div>
+                    <div className="text-sm text-gray-600 font-medium">Arbeitszeit</div>
                   </div>
-                  <div className="text-center p-2 bg-blue-50 rounded">
-                    <User className="w-4 h-4 mx-auto text-blue-600" />
-                    <div className="text-xs text-gray-600 mt-1">{item.assignedTechnician}</div>
+                  <div className="text-center p-3 bg-blue-50 rounded-lg">
+                    <User className="w-6 h-6 mx-auto text-blue-600 mb-1" />
+                    <div className="text-sm text-gray-600 font-medium">{item.assignedTechnician}</div>
                   </div>
                 </div>
 
@@ -170,25 +191,31 @@ export default function SimpleDashboard() {
                 )}
 
                 {/* Schnellaktionen */}
-                <div className="grid grid-cols-2 gap-2 pt-2">
+                <div className="grid grid-cols-2 gap-3 pt-3">
                   <Button 
                     variant="outline" 
-                    size="sm" 
-                    className="text-xs"
-                    onClick={() => item.customerPhone && window.open(`tel:${item.customerPhone}`)}
+                    size="lg" 
+                    className="text-sm font-medium h-12"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      item.customerPhone && window.open(`tel:${item.customerPhone}`);
+                    }}
                     disabled={!item.customerPhone}
                   >
-                    <Phone className="w-3 h-3 mr-1" />
+                    <Phone className="w-4 h-4 mr-2" />
                     {item.customerPhone ? 'Anrufen' : 'Kein Telefon'}
                   </Button>
                   <Button 
                     variant="outline" 
-                    size="sm" 
-                    className="text-xs"
-                    onClick={() => item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber} - Status Update`)}
+                    size="lg" 
+                    className="text-sm font-medium h-12"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber} - Status Update`);
+                    }}
                     disabled={!item.customerEmail}
                   >
-                    <Mail className="w-3 h-3 mr-1" />
+                    <Mail className="w-4 h-4 mr-2" />
                     {item.customerEmail ? 'E-Mail' : 'Keine E-Mail'}
                   </Button>
                 </div>

@@ -200,11 +200,30 @@ export default function EnhancedActionButtons({
             </div>
 
             {/* Einfache Hilfe */}
-            <div className="text-sm text-gray-600 bg-blue-50 p-4 rounded-lg">
-              <div className="font-medium text-blue-800 mb-2">Schnelle Hilfe:</div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>📧 <strong>E-Mail:</strong> Sendet Status an Kunde</div>
-                <div>💾 <strong>Excel Export:</strong> Für Berichte und Archiv</div>
+            <div className="text-base text-gray-700 bg-blue-50 p-6 rounded-lg">
+              <div className="font-bold text-blue-800 mb-3 text-lg">Schnelle Hilfe:</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-xl">📧</span>
+                  <div>
+                    <strong>E-Mail:</strong><br />
+                    <span className="text-sm">Status an Kunde senden</span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-xl">💾</span>
+                  <div>
+                    <strong>Excel Export:</strong><br />
+                    <span className="text-sm">Für Berichte und Archiv</span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-xl">🔄</span>
+                  <div>
+                    <strong>Aktualisieren:</strong><br />
+                    <span className="text-sm">Neueste Daten laden</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
