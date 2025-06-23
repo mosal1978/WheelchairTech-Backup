@@ -121,4 +121,5 @@ System complexity: Keep interface simple and non-complex - team already uses Int
 Dashboard purpose: Visual supplement to existing enterprise systems, not a replacement. Focus on team overview - what everyone should do today, backlog status, inventory at a glance.
 Target users: Older colleagues who are resistant to new technology - prioritize ease of use.
 Team focus: Remove unnecessary fields, focus on visual daily team management - who does what, current status, backlogs clearly visible.
+Intrexx Integration: Real data exchange implemented, activation pending connection credentials (INTREXX_BASE_URL, API_KEY, USERNAME, PASSWORD).
 ```
