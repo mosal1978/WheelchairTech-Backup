@@ -147,12 +147,9 @@ export default function SimpleDashboard() {
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <div className="font-bold text-xl text-gray-800">{item.customerName}</div>
                   <div className="text-gray-600 text-base font-medium">{item.productModel}</div>
-                  {(item.customerPhone || item.customerEmail) && (
-                    <div className="mt-2 text-sm text-gray-500">
-                      {item.customerPhone && <div>📞 {item.customerPhone}</div>}
-                      {item.customerEmail && <div>✉️ {item.customerEmail}</div>}
-                    </div>
-                  )}
+                  <div className="mt-2 text-sm text-blue-600">
+                    📋 Kontaktdaten in Intrexx verfügbar
+                  </div>
                 </div>
 
                 {/* Status mit Icon */}
@@ -199,32 +196,19 @@ export default function SimpleDashboard() {
                 )}
 
                 {/* Schnellaktionen */}
-                <div className="grid grid-cols-3 gap-2 pt-3">
+                <div className="grid grid-cols-2 gap-2 pt-3">
                   <Button 
                     variant="outline" 
                     size="sm" 
                     className="text-xs font-medium h-10"
                     onClick={(e) => {
                       e.stopPropagation();
-                      item.customerPhone && window.open(`tel:${item.customerPhone}`);
+                      // Öffnet Intrexx (oder Verweis)
+                      alert("Kundendaten in Intrexx öffnen");
                     }}
-                    disabled={!item.customerPhone}
                   >
-                    <Phone className="w-3 h-3 mr-1" />
-                    Anruf
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="text-xs font-medium h-10"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber} - Status Update`);
-                    }}
-                    disabled={!item.customerEmail}
-                  >
-                    <Mail className="w-3 h-3 mr-1" />
-                    E-Mail
+                    <User className="w-3 h-3 mr-1" />
+                    Intrexx
                   </Button>
                   <Button 
                     variant="default" 

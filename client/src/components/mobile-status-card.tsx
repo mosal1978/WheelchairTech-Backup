@@ -4,8 +4,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { RepairItem } from "@shared/schema";
 import { statusLabels, statusColors } from "@shared/schema";
 import { 
-  Phone, 
-  Mail, 
   User, 
   Clock, 
   Wrench,

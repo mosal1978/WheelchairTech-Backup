@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { RepairItem } from "@shared/schema";
-import { Clock, User, Wrench, AlertTriangle, CheckCircle, Package, Phone, Mail } from "lucide-react";
+import { Clock, User, Wrench, AlertTriangle, CheckCircle, Package } from "lucide-react";
 import { useState } from "react";
 import RmaStatusUpdate from "@/components/rma-status-update";
 import SimpleEntryDialog from "@/components/simple-entry-dialog";
@@ -149,7 +149,7 @@ export default function TeamOverviewDashboard() {
                             <span className="font-medium text-sm">{item.rmaNumber}</span>
                             <span className="text-xs text-gray-600">{item.estimatedHours}h</span>
                           </div>
-                          <div className="text-xs text-gray-600 truncate">{item.customerName}</div>
+                          <div className="text-xs text-gray-600 truncate">{item.customerName} - {item.productModel}</div>
                         </div>
                       ))}
                       {data.todayWork.length > 3 && (
@@ -185,7 +185,7 @@ export default function TeamOverviewDashboard() {
                             <span className="font-medium text-sm text-red-700">{item.rmaNumber}</span>
                             <span className="text-xs text-red-600">Überfällig</span>
                           </div>
-                          <div className="text-xs text-gray-600 truncate">{item.customerName}</div>
+                          <div className="text-xs text-gray-600 truncate">{item.customerName} - {item.productModel}</div>
                         </div>
                       ))}
                       {data.overdue.length > 2 && (

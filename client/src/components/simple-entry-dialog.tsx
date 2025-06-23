@@ -40,7 +40,6 @@ const simpleEntrySchema = z.object({
   rmaNumber: z.string().min(1, "RMA-Nummer erforderlich"),
   productType: z.enum(["manual", "power", "empulse"]),
   customerName: z.string().min(1, "Kundenname erforderlich"),
-  customerPhone: z.string().min(1, "Telefon erforderlich"),
   issue: z.string().min(1, "Problem erforderlich"),
   estimatedHours: z.number().min(0.5).max(24).default(2),
 });
@@ -103,8 +102,8 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
       productType: data.productType,
       productModel: "Standard", // Wird später ergänzt
       customerName: data.customerName,
-      customerPhone: data.customerPhone,
-      customerEmail: `${data.customerName.toLowerCase().replace(/\s+/g, '.')}@kunde.de`,
+      customerPhone: "In Intrexx", // Verweis auf Hauptsystem
+      customerEmail: "In Intrexx", // Verweis auf Hauptsystem
       issue: data.issue,
       priority: "normal",
       estimatedHours: data.estimatedHours,
@@ -193,24 +192,7 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
               )}
             />
 
-            {/* Telefon */}
-            <FormField
-              control={form.control}
-              name="customerPhone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-lg font-semibold">Telefon *</FormLabel>
-                  <FormControl>
-                    <Input 
-                      placeholder="0721-12345" 
-                      className="text-lg h-12"
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+
 
             {/* Problem */}
             <FormField
