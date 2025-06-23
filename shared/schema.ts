@@ -9,6 +9,8 @@ export const repairItems = pgTable("repair_items", {
   productType: varchar("product_type", { length: 20 }).notNull(), // 'manual', 'power', 'empulse'
   productModel: varchar("product_model", { length: 100 }).notNull(),
   customerName: varchar("customer_name", { length: 100 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 50 }),
+  customerEmail: varchar("customer_email", { length: 100 }),
   issue: text("issue").notNull(),
   status: varchar("status", { length: 20 }).notNull().default("received"), // 'received', 'in_progress', 'waiting_parts', 'disinfected', 'completed', 'shipped'
   priority: varchar("priority", { length: 10 }).notNull().default("normal"), // 'low', 'normal', 'high', 'urgent'
@@ -17,7 +19,7 @@ export const repairItems = pgTable("repair_items", {
   completedDate: timestamp("completed_date"),
   notes: text("notes"),
   assignedTechnician: varchar("assigned_technician", { length: 100}),
-  estimatedHours: integer("estimated_hours").default(2), // Geschätzte Arbeitszeit in Stunden
+  estimatedHours: integer("estimated_hours").default(2), // Geschätzte Arbeitszeit in Stunden (ganzzahlig für Vereinfachung)
   actualHours: integer("actual_hours"), // Tatsächliche Arbeitszeit in Stunden
   azReonNumber: varchar("az_reon_number", { length: 50}), // AZ Reon Nummer für den Fall
 });
@@ -28,6 +30,8 @@ export const insertRepairItemSchema = createInsertSchema(repairItems).pick({
   productType: true,
   productModel: true,
   customerName: true,
+  customerPhone: true,
+  customerEmail: true,
   issue: true,
   status: true,
   priority: true,

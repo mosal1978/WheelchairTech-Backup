@@ -171,13 +171,25 @@ export default function SimpleDashboard() {
 
                 {/* Schnellaktionen */}
                 <div className="grid grid-cols-2 gap-2 pt-2">
-                  <Button variant="outline" size="sm" className="text-xs">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-xs"
+                    onClick={() => item.customerPhone && window.open(`tel:${item.customerPhone}`)}
+                    disabled={!item.customerPhone}
+                  >
                     <Phone className="w-3 h-3 mr-1" />
-                    Kunde anrufen
+                    {item.customerPhone ? 'Anrufen' : 'Kein Telefon'}
                   </Button>
-                  <Button variant="outline" size="sm" className="text-xs">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="text-xs"
+                    onClick={() => item.customerEmail && window.open(`mailto:${item.customerEmail}?subject=RMA ${item.rmaNumber} - Status Update`)}
+                    disabled={!item.customerEmail}
+                  >
                     <Mail className="w-3 h-3 mr-1" />
-                    Status senden
+                    {item.customerEmail ? 'E-Mail' : 'Keine E-Mail'}
                   </Button>
                 </div>
               </CardContent>
@@ -186,23 +198,31 @@ export default function SimpleDashboard() {
         </div>
       </div>
 
-      {/* Einfache Warnung bei hoher Arbeitsbelastung */}
-      {repairItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0) > 40 && (
-        <Card className="shadow-lg border-l-4 border-l-red-500 bg-red-50">
-          <CardContent className="p-6">
-            <div className="flex items-center space-x-4">
-              <AlertTriangle className="w-8 h-8 text-red-600" />
-              <div>
-                <div className="text-xl font-bold text-red-800">Achtung: Viel Arbeit!</div>
-                <div className="text-red-700">
-                  Möglicherweise zusätzliche Hilfe erforderlich. 
-                  Sprechen Sie mit der Teamleitung.
+      {/* Arbeitsbelastungs-Warnung */}
+      {(() => {
+        const totalHours = repairItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0);
+        const overdueItems = repairItems.filter(item => item.dueDate && new Date(item.dueDate) < new Date()).length;
+        
+        if (totalHours > 30 || overdueItems > 2) {
+          return (
+            <Card className="shadow-lg border-l-4 border-l-red-500 bg-red-50">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <AlertTriangle className="w-8 h-8 text-red-600" />
+                  <div>
+                    <div className="text-xl font-bold text-red-800">Achtung: Hohe Arbeitsbelastung!</div>
+                    <div className="text-red-700">
+                      {totalHours}h Gesamtarbeitszeit | {overdueItems} überfällige Aufträge
+                      <br />Sprechen Sie mit der Teamleitung über zusätzliche Hilfe.
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+              </CardContent>
+            </Card>
+          );
+        }
+        return null;
+      })()}
     </div>
   );
 }

@@ -241,7 +241,7 @@ export default function AddRmaDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Geschätzte Arbeitszeit (Stunden)</FormLabel>
-                  <Select onValueChange={(value) => field.onChange(parseInt(value))} defaultValue={field.value?.toString() || "2"}>
+                  <Select onValueChange={(value) => field.onChange(Number(value))} defaultValue={field.value?.toString() || "2"}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Arbeitszeit wählen" />
