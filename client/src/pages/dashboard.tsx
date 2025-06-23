@@ -11,6 +11,7 @@ import ViewToggle from "@/components/view-toggle";
 import VisualBoard from "@/components/visual-board";
 import ChartsView from "@/components/charts-view";
 import EnhancedActionButtons from "@/components/enhanced-action-buttons";
+import SimpleDashboard from "@/components/simple-dashboard";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -97,7 +98,7 @@ export default function Dashboard() {
           </>
         )}
 
-        {currentView === "visual" && <VisualBoard />}
+        {currentView === "visual" && <SimpleDashboard />}
 
         {currentView === "charts" && <ChartsView />}
       </div>

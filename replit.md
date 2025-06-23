@@ -108,4 +108,7 @@ Changelog:
 ## User Preferences
 ```
 Preferred communication style: Simple, everyday language.
+System complexity: Keep interface simple and non-complex - team already uses Intrexx and ServiceNow as main systems.
+Dashboard purpose: Visual supplement to existing enterprise systems, not a replacement.
+Target users: Older colleagues who are resistant to new technology - prioritize ease of use.
 ```

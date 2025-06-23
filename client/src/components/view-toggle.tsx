@@ -40,7 +40,7 @@ export default function ViewToggle({ currentView, onViewChange }: ViewToggleProp
               }`}
             >
               <Eye className="w-4 h-4" />
-              <span>Einfache Ansicht</span>
+              <span>Übersichtlich</span>
             </Button>
 
             <Button

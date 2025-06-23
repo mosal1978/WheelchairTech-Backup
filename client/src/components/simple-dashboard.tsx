@@ -1,0 +1,208 @@
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import type { RepairItem } from "@shared/schema";
+import { orderTypeLabels, orderTypeColors, statusLabels } from "@shared/schema";
+import { Clock, User, Wrench, Package, CheckCircle, AlertTriangle, Phone, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function SimpleDashboard() {
+  const { data: repairItems = [], isLoading } = useQuery<RepairItem[]>({
+    queryKey: ["/api/repair-items"],
+  });
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'received':
+        return <Package className="w-5 h-5 text-blue-500" />;
+      case 'in_progress':
+        return <Wrench className="w-5 h-5 text-green-500" />;
+      case 'waiting_parts':
+        return <Clock className="w-5 h-5 text-orange-500" />;
+      case 'disinfected':
+        return <CheckCircle className="w-5 h-5 text-blue-600" />;
+      case 'shipped':
+        return <Mail className="w-5 h-5 text-gray-600" />;
+      default:
+        return <Package className="w-5 h-5 text-gray-500" />;
+    }
+  };
+
+  const getUrgencyColor = (item: RepairItem) => {
+    if (item.dueDate && new Date(item.dueDate) < new Date()) {
+      return "border-red-500 bg-red-50 shadow-red-200";
+    }
+    if (item.priority === "urgent") {
+      return "border-orange-500 bg-orange-50 shadow-orange-200";
+    }
+    return "border-gray-200 bg-white shadow-gray-100";
+  };
+
+  if (isLoading) {
+    return (
+      <div className="text-center py-12">
+        <div className="text-xl text-gray-600">Lade Reparaturaufträge...</div>
+      </div>
+    );
+  }
+
+  // Gruppierung für bessere Übersicht
+  const manualItems = repairItems.filter(item => item.productType === "manual");
+  const powerItems = repairItems.filter(item => item.productType === "power");
+  const empulseItems = repairItems.filter(item => item.productType === "empulse");
+
+  return (
+    <div className="space-y-8">
+      {/* Schnelle Übersicht */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="shadow-lg border-l-4 border-l-blue-500">
+          <CardHeader className="pb-2">
+            <h3 className="text-lg font-semibold text-blue-600 flex items-center">
+              <Wrench className="w-5 h-5 mr-2" />
+              Manuelle Rollstühle
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-blue-600 mb-2">{manualItems.length}</div>
+            <div className="text-sm text-gray-600">Max Techniker</div>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-lg border-l-4 border-l-purple-500">
+          <CardHeader className="pb-2">
+            <h3 className="text-lg font-semibold text-purple-600 flex items-center">
+              <Package className="w-5 h-5 mr-2" />
+              Elektro-Rollstühle
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-purple-600 mb-2">{powerItems.length}</div>
+            <div className="text-sm text-gray-600">Power Team (2 Personen)</div>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-lg border-l-4 border-l-green-500">
+          <CardHeader className="pb-2">
+            <h3 className="text-lg font-semibold text-green-600 flex items-center">
+              <CheckCircle className="w-5 h-5 mr-2" />
+              Empulse Produkte
+            </h3>
+          </CardHeader>
+          <CardContent>
+            <div className="text-3xl font-bold text-green-600 mb-2">{empulseItems.length}</div>
+            <div className="text-sm text-gray-600">Max Techniker</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Alle Aufträge in großen, leicht verständlichen Karten */}
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-gray-800 flex items-center">
+          <AlertTriangle className="w-6 h-6 mr-2 text-orange-500" />
+          Alle Reparaturaufträge
+        </h2>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+          {repairItems.map((item) => (
+            <Card 
+              key={item.id} 
+              className={`shadow-lg hover:shadow-xl transition-all duration-300 border-2 ${getUrgencyColor(item)}`}
+            >
+              <CardHeader className="pb-3">
+                <div className="flex items-center justify-between">
+                  <div className="text-xl font-bold text-gray-900">{item.rmaNumber}</div>
+                  <Badge 
+                    className={`${orderTypeColors[item.orderType as keyof typeof orderTypeColors]} text-white text-sm px-3 py-1`}
+                  >
+                    {orderTypeLabels[item.orderType as keyof typeof orderTypeLabels]}
+                  </Badge>
+                </div>
+              </CardHeader>
+
+              <CardContent className="space-y-4">
+                {/* Kunde und Produkt */}
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <div className="font-semibold text-lg text-gray-800">{item.customerName}</div>
+                  <div className="text-gray-600">{item.productModel}</div>
+                </div>
+
+                {/* Status mit Icon */}
+                <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                  {getStatusIcon(item.status)}
+                  <div>
+                    <div className="font-medium text-gray-800">
+                      {statusLabels[item.status as keyof typeof statusLabels]}
+                    </div>
+                    <div className="text-sm text-gray-600">{item.issue}</div>
+                  </div>
+                </div>
+
+                {/* Arbeitszeit und Techniker */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="text-center p-2 bg-green-50 rounded">
+                    <div className="text-lg font-bold text-green-600">{item.estimatedHours || 0}h</div>
+                    <div className="text-xs text-gray-600">Arbeitszeit</div>
+                  </div>
+                  <div className="text-center p-2 bg-blue-50 rounded">
+                    <User className="w-4 h-4 mx-auto text-blue-600" />
+                    <div className="text-xs text-gray-600 mt-1">{item.assignedTechnician}</div>
+                  </div>
+                </div>
+
+                {/* Fälligkeitsdatum */}
+                {item.dueDate && (
+                  <div className={`p-2 rounded text-center ${
+                    new Date(item.dueDate) < new Date() 
+                      ? "bg-red-100 text-red-700" 
+                      : "bg-yellow-100 text-yellow-700"
+                  }`}>
+                    <Clock className="w-4 h-4 inline mr-1" />
+                    {new Date(item.dueDate) < new Date() ? "ÜBERFÄLLIG" : "Fällig"}: {" "}
+                    {new Date(item.dueDate).toLocaleDateString("de-DE")}
+                  </div>
+                )}
+
+                {/* AZ Nummer */}
+                {item.azReonNumber && (
+                  <div className="text-center p-2 bg-gray-100 rounded font-mono text-sm">
+                    AZ: {item.azReonNumber}
+                  </div>
+                )}
+
+                {/* Schnellaktionen */}
+                <div className="grid grid-cols-2 gap-2 pt-2">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    <Phone className="w-3 h-3 mr-1" />
+                    Kunde anrufen
+                  </Button>
+                  <Button variant="outline" size="sm" className="text-xs">
+                    <Mail className="w-3 h-3 mr-1" />
+                    Status senden
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      {/* Einfache Warnung bei hoher Arbeitsbelastung */}
+      {repairItems.reduce((sum, item) => sum + (item.estimatedHours || 0), 0) > 40 && (
+        <Card className="shadow-lg border-l-4 border-l-red-500 bg-red-50">
+          <CardContent className="p-6">
+            <div className="flex items-center space-x-4">
+              <AlertTriangle className="w-8 h-8 text-red-600" />
+              <div>
+                <div className="text-xl font-bold text-red-800">Achtung: Viel Arbeit!</div>
+                <div className="text-red-700">
+                  Möglicherweise zusätzliche Hilfe erforderlich. 
+                  Sprechen Sie mit der Teamleitung.
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

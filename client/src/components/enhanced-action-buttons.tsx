@@ -146,70 +146,65 @@ export default function EnhancedActionButtons({
             <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
               <Button
                 onClick={() => setShowAddRma(true)}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-blue-600 hover:bg-blue-700 text-white h-12"
                 disabled={isLoading}
+                size="lg"
               >
-                <Plus className="w-4 h-4 mr-2" />
-                Neue RMA
+                <Plus className="w-5 h-5 mr-2" />
+                <span className="text-base font-medium">Neue RMA</span>
               </Button>
 
               <Button
                 onClick={handleSave}
                 variant="outline"
-                className="border-green-500 text-green-600 hover:bg-green-50"
+                className="border-green-500 text-green-600 hover:bg-green-50 h-12"
                 disabled={isLoading}
+                size="lg"
               >
-                <Save className="w-4 h-4 mr-2" />
-                Speichern
-              </Button>
-
-              <Button
-                onClick={handleDelete}
-                variant="outline"
-                className="border-red-500 text-red-600 hover:bg-red-50"
-                disabled={isLoading || selectedItems.length === 0}
-              >
-                <Trash2 className="w-4 h-4 mr-2" />
-                Löschen
+                <Save className="w-5 h-5 mr-2" />
+                <span className="text-base font-medium">Speichern</span>
               </Button>
 
               <Button
                 onClick={handleEmailSend}
                 variant="outline"
-                className="border-purple-500 text-purple-600 hover:bg-purple-50"
+                className="border-purple-500 text-purple-600 hover:bg-purple-50 h-12"
                 disabled={isLoading || selectedItems.length === 0}
+                size="lg"
               >
-                <Mail className="w-4 h-4 mr-2" />
-                E-Mail
+                <Mail className="w-5 h-5 mr-2" />
+                <span className="text-base font-medium">E-Mail</span>
               </Button>
 
               <Button
                 onClick={handleExport}
                 variant="outline"
-                className="border-orange-500 text-orange-600 hover:bg-orange-50"
+                className="border-orange-500 text-orange-600 hover:bg-orange-50 h-12"
                 disabled={isLoading}
+                size="lg"
               >
-                <Download className="w-4 h-4 mr-2" />
-                Export
+                <Download className="w-5 h-5 mr-2" />
+                <span className="text-base font-medium">Excel Export</span>
               </Button>
 
               <Button
                 onClick={handleRefresh}
                 variant="outline"
-                className="border-gray-500 text-gray-600 hover:bg-gray-50"
+                className="border-gray-500 text-gray-600 hover:bg-gray-50 h-12"
                 disabled={isLoading}
+                size="lg"
               >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Aktualisieren
+                <RefreshCw className="w-5 h-5 mr-2" />
+                <span className="text-base font-medium">Aktualisieren</span>
               </Button>
             </div>
 
-            {/* Zusätzliche Informationen */}
-            <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                <div><strong>Speichern:</strong> Alle Änderungen dauerhaft speichern</div>
-                <div><strong>E-Mail:</strong> Status-Updates an Kunden senden</div>
-                <div><strong>Export:</strong> Daten als Excel-Datei herunterladen</div>
+            {/* Einfache Hilfe */}
+            <div className="text-sm text-gray-600 bg-blue-50 p-4 rounded-lg">
+              <div className="font-medium text-blue-800 mb-2">Schnelle Hilfe:</div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>📧 <strong>E-Mail:</strong> Sendet Status an Kunde</div>
+                <div>💾 <strong>Excel Export:</strong> Für Berichte und Archiv</div>
               </div>
             </div>
           </div>
