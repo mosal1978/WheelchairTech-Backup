@@ -58,10 +58,16 @@ export default function QuickEntryDialog({ open, onOpenChange }: QuickEntryDialo
   const form = useForm<QuickEntryForm>({
     resolver: zodResolver(quickEntrySchema),
     defaultValues: {
+      rmaNumber: "",
       orderType: "x",
       productType: "manual",
+      productModel: "",
+      customerName: "",
+      customerPhone: "",
+      issue: "",
       priority: "normal",
       estimatedHours: 2,
+      assignedTechnician: "",
     },
   });
 
@@ -125,11 +131,12 @@ export default function QuickEntryDialog({ open, onOpenChange }: QuickEntryDialo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto" aria-describedby="quick-entry-description">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-gray-900">
             🚀 Schnelle RMA-Eingabe
           </DialogTitle>
+          <p id="quick-entry-description" className="sr-only">Formular für schnelle RMA-Erfassung mit allen wichtigen Feldern</p>
         </DialogHeader>
 
         <Form {...form}>

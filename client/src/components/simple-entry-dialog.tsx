@@ -62,7 +62,10 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
   const form = useForm<SimpleEntryForm>({
     resolver: zodResolver(simpleEntrySchema),
     defaultValues: {
+      rmaNumber: "",
       productType: "manual",
+      customerName: "",
+      issue: "",
       estimatedHours: 2,
     },
   });
@@ -156,11 +159,12 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[500px]" aria-describedby="simple-entry-description">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-gray-900">
             Neue RMA - Einfach
           </DialogTitle>
+          <p id="simple-entry-description" className="sr-only">Formular für schnelle RMA-Eingabe mit Grundinformationen</p>
         </DialogHeader>
 
         <Form {...form}>
