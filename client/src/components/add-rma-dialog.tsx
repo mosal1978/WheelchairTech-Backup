@@ -49,14 +49,19 @@ export default function AddRmaDialog({
     resolver: zodResolver(insertRepairItemSchema),
     defaultValues: {
       rmaNumber: "",
+      orderType: "x",
       productType: defaultProductType || "manual",
       productModel: "",
       customerName: "",
+      customerPhone: "",
+      customerEmail: "",
       issue: "",
       status: "received",
       priority: "normal",
       notes: "",
       assignedTechnician: "Max Techniker",
+      estimatedHours: 2,
+      azReonNumber: "",
     },
   });
 
@@ -373,7 +378,8 @@ export default function AddRmaDialog({
                       <Input 
                         placeholder="AZ-2024-001" 
                         className="h-12 text-base font-mono"
-                        {...field} 
+                        {...field}
+                        value={field.value || ""}
                       />
                     </FormControl>
                     <div className="text-sm text-gray-600 mt-1">Optional</div>
@@ -396,6 +402,7 @@ export default function AddRmaDialog({
                         placeholder="Zusätzliche Informationen für das Team..."
                         className="min-h-[100px] text-base"
                         {...field}
+                        value={field.value || ""}
                       />
                     </FormControl>
                     <div className="text-sm text-gray-600 mt-1">

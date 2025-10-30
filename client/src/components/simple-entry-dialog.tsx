@@ -72,11 +72,7 @@ export default function SimpleEntryDialog({ open, onOpenChange }: SimpleEntryDia
 
   const createMutation = useMutation({
     mutationFn: async (data: InsertRepairItem) => {
-      const response = await apiRequest("/api/repair-items", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      const response = await apiRequest("POST", "/api/repair-items", data);
       return response;
     },
     onSuccess: () => {
